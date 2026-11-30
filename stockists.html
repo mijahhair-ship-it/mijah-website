@@ -147,11 +147,11 @@
         <span style="opacity:0.3;margin:0 2px;">|</span>
         <span id="lang-en" style="opacity:0.4;">EN</span>
       </button>
-      <button class="relative p-2" style="color:#2b3d24;">
+      <button class="relative p-2" style="color:#2b3d24;" aria-label="Ouvrir le panier" onclick="toggleCart()">
         <i class="ph-bold ph-shopping-cart" style="font-size:1.25rem;"></i>
       </button>
       <button class="md:hidden p-2" onclick="toggleMobMenu()"
-              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;">
+              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;" aria-label="Ouvrir le menu">
         <i class="ph-bold ph-list" style="font-size:1.4rem;"></i>
       </button>
     </div>
@@ -354,24 +354,19 @@
           Soin naturel premium pour cheveux Afro &amp; Bouclés. Formulé avec amour en France.
         </p>
         <div style="display:flex;gap:11px;margin-top:20px;">
-          <a href="https://www.instagram.com/mijah_hair?igsh=MXg0dmRkenRmYWFlZA==" target="_blank"
+          <a href="https://www.instagram.com/mijah_hair?igsh=MXg0dmRkenRmYWFlZA==" target="_blank" rel="noopener noreferrer"
              style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;"
              onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'"
              onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'">
             <i class="ph ph-instagram-logo"></i>
           </a>
-          <a href="https://www.tiktok.com/@mijahhair?_r=1&_t=ZN-94O6pbmK9tW" target="_blank"
+          <a href="https://www.tiktok.com/@mijahhair?_r=1&_t=ZN-94O6pbmK9tW" target="_blank" rel="noopener noreferrer"
              style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;"
              onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'"
              onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'">
             <i class="ph ph-tiktok-logo"></i>
           </a>
-          <a href="#"
-             style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;"
-             onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'"
-             onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'">
-            <i class="ph ph-facebook-logo"></i>
-          </a>
+
         </div>
       </div>
       <div>
@@ -432,7 +427,7 @@
 
 <!-- Mobile Menu -->
 <div id="mob-menu">
-  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;">
+  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;" aria-label="Fermer le menu">
     <i class="ph-bold ph-x" style="font-size:1.5rem;"></i>
   </button>
   <div style="display:flex;flex-direction:column;align-items:center;gap:30px;padding:20px 40px;width:100%;max-width:340px;">

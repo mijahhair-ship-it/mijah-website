@@ -70,7 +70,7 @@
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 30,
         "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn"
+        "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"
       }
     }
   }
@@ -230,12 +230,12 @@
         <span style="opacity:0.3;margin:0 2px;">|</span>
         <span id="lang-en" style="opacity:0.4;">EN</span>
       </button>
-      <button id="cart-btn" onclick="openCart()" class="relative p-2" style="color:#2b3d24;background:none;border:none;cursor:pointer;">
+      <button id="cart-btn" onclick="openCart()" class="relative p-2" style="color:#2b3d24;background:none;border:none;cursor:pointer;" aria-label="Ouvrir le panier">
         <i class="ph-bold ph-shopping-cart" style="font-size:1.25rem;"></i>
         <span id="cart-count" class="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] rounded-full text-white flex items-center justify-center font-bold" style="font-size:9px;background:#d4a853;display:none;">0</span>
       </button>
       <button class="md:hidden p-2" onclick="toggleMobMenu()"
-              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;">
+              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;" aria-label="Ouvrir le menu">
         <i class="ph-bold ph-list" style="font-size:1.4rem;"></i>
       </button>
     </div>
@@ -400,7 +400,7 @@
 </script>
 
 <div id="mob-menu">
-  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;">
+  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;" aria-label="Fermer le menu">
     <i class="ph-bold ph-x" style="font-size:1.5rem;"></i>
   </button>
   <div style="display:flex;flex-direction:column;align-items:center;gap:30px;padding:20px 40px;width:100%;max-width:340px;">
@@ -430,7 +430,7 @@
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:#2b3d24;" data-fr="Mon Panier" data-en="My Cart">Mon Panier</h3>
       <p id="cart-item-count" style="font-size:0.75rem;color:#999;margin-top:2px;"></p>
     </div>
-    <button onclick="closeCart()" style="background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;">
+    <button aria-label="Fermer le panier" onclick="closeCart()" style="background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;">
       <i class="ph-bold ph-x" style="font-size:1.3rem;"></i>
     </button>
   </div>

@@ -202,12 +202,12 @@
         <span style="opacity:0.3;margin:0 2px;">|</span>
         <span id="lang-en" style="opacity:0.4;">EN</span>
       </button>
-      <button id="cart-btn" onclick="openCart()" class="relative p-2 rounded-full" style="color:#2b3d24;background:none;border:none;cursor:pointer;">
+      <button id="cart-btn" onclick="openCart()" class="relative p-2 rounded-full" style="color:#2b3d24;background:none;border:none;cursor:pointer;" aria-label="Ouvrir le panier">
         <i class="ph-bold ph-shopping-cart" style="font-size:1.25rem;"></i>
         <span id="cart-count" class="absolute -top-0.5 -right-0.5 w-[18px] h-[18px] rounded-full text-white flex items-center justify-center font-bold" style="font-size:9px;background:#d4a853;display:none;">0</span>
       </button>
       <button class="md:hidden p-2" onclick="toggleMobMenu()"
-              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;">
+              style="background:none;border:none;cursor:pointer;color:#2b3d24;margin-left:2px;" aria-label="Ouvrir le menu">
         <i class="ph-bold ph-list" style="font-size:1.4rem;"></i>
       </button>
     </div>
@@ -287,7 +287,7 @@
         <div style="padding:24px 26px 26px;">
           <p class="sec-label mb-1" style="color:#c09040;">Rosemary</p>
           <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:500;color:#2b3d24;margin-bottom:8px;" data-fr="Huile de Croissance" data-en="Hair Growth Oil">Huile de Croissance</h3>
-          <p style="font-size:0.83rem;color:#777;line-height:1.7;font-weight:300;margin-bottom:14px;" data-fr="Soin profondément nourrissant. Pressé à froid avec 100% d'huiles botaniques naturelles pour une croissance accélérée et une santé du cuir chevelu optimale." data-en="Deeply nourishing & fortifying. Cold-pressed with 100% natural botanical oils for accelerated growth and scalp health.">Soin profondément nourrissant. Pressé à froid avec 100% d'huiles botaniques naturelles pour une croissance accélérée et une santé du cuir chevelu optimale.</p>
+          <p style="font-size:0.83rem;color:#777;line-height:1.7;font-weight:300;margin-bottom:14px;" data-fr="Soin nourrissant aux huiles botaniques. Le romarin accompagne le massage du cuir chevelu et aide à nourrir les racines." data-en="A nourishing blend of botanical oils. Rosemary complements scalp massage and helps condition the roots.">Soin nourrissant aux huiles botaniques. Le romarin accompagne le massage du cuir chevelu et aide à nourrir les racines.</p>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;">
             <span class="badge badge-amber" style="padding:3px 10px;font-size:0.65rem;" data-fr="Pousse" data-en="Growth">Pousse</span>
             <span class="badge badge-amber" style="padding:3px 10px;font-size:0.65rem;" data-fr="Nourrissant" data-en="Nourishing">Nourrissant</span>
@@ -375,43 +375,7 @@
   </div>
 </section>
 
-<!-- TESTIMONIAL STRIP -->
-<section class="py-20 px-6 lg:px-12" style="background:#FEFDF9;">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-12 js-test-hdr">
-      <p class="sec-label mb-3" data-fr="Avis Clients" data-en="Customer Reviews">Avis Clients</p>
-      <div class="gold-line mx-auto mb-5"></div>
-      <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:400;color:#2b3d24;"
-          data-fr="Ce Qu'elles Disent" data-en="What They're Saying">Ce Qu'elles Disent</h2>
-    </div>
-    <div class="grid md:grid-cols-3 gap-7">
-      <div class="t-card js-review">
-        <p style="color:#d4a853;font-size:0.8rem;letter-spacing:2px;margin-bottom:10px;">★★★★★</p>
-        <p style="font-size:0.9rem;color:#444;line-height:1.72;font-style:italic;margin-bottom:14px;">"L'huile de romarin a vraiment changé ma routine. Mes cheveux poussent tellement plus vite !"</p>
-        <div style="display:flex;align-items:center;gap:9px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#4a6e3d,#82a874);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:600;">A</div>
-          <div><p style="font-size:0.8rem;font-weight:600;color:#2b3d24;">Aissatou M.</p><p style="font-size:0.7rem;color:#aaa;">Paris</p></div>
-        </div>
-      </div>
-      <div class="t-card js-review">
-        <p style="color:#d4a853;font-size:0.8rem;letter-spacing:2px;margin-bottom:10px;">★★★★★</p>
-        <p style="font-size:0.9rem;color:#444;line-height:1.72;font-style:italic;margin-bottom:14px;">"The Elixir Anti-Chute stopped my hair loss within the first month. I'm genuinely amazed by these results."</p>
-        <div style="display:flex;align-items:center;gap:9px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#3d5a33,#5f8a50);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:600;">N</div>
-          <div><p style="font-size:0.8rem;font-weight:600;color:#2b3d24;">Naomi K.</p><p style="font-size:0.7rem;color:#aaa;">Brussels</p></div>
-        </div>
-      </div>
-      <div class="t-card js-review">
-        <p style="color:#d4a853;font-size:0.8rem;letter-spacing:2px;margin-bottom:10px;">★★★★★</p>
-        <p style="font-size:0.9rem;color:#444;line-height:1.72;font-style:italic;margin-bottom:14px;">"Le beurre de mangue est une révélation. Mes boucles sont définies et brillantes. Je recommande à toutes !"</p>
-        <div style="display:flex;align-items:center;gap:9px;">
-          <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#c09040,#e8c98a);display:flex;align-items:center;justify-content:center;color:#fff;font-size:0.75rem;font-weight:600;">F</div>
-          <div><p style="font-size:0.8rem;font-weight:600;color:#2b3d24;">Fatou D.</p><p style="font-size:0.7rem;color:#aaa;">Lyon</p></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<!-- Testimonials removed pending review source and customer consent. -->
 
 <!-- FOOTER -->
 <footer class="py-16 px-6 lg:px-12" style="background:#16210f;">
@@ -421,9 +385,9 @@
         <img src="photosAndvideos/mijah-logo-light.png" alt="MÎJAH" style="height:54px;width:auto;object-fit:contain;margin-bottom:16px;" />
         <p style="font-size:0.82rem;color:rgba(255,255,255,0.42);margin-top:10px;line-height:1.75;max-width:270px;font-weight:300;" data-fr="Soin naturel premium pour cheveux Afro &amp; Bouclés. Formulé avec amour en France." data-en="Premium natural care for Afro &amp; Curly hair. Formulated with love in France.">Soin naturel premium pour cheveux Afro &amp; Bouclés. Formulé avec amour en France.</p>
         <div style="display:flex;gap:11px;margin-top:20px;">
-          <a href="https://www.instagram.com/mijah_hair?igsh=MXg0dmRkenRmYWFlZA==" target="_blank" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;" onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'" onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'"><i class="ph ph-instagram-logo"></i></a>
-          <a href="https://www.tiktok.com/@mijahhair?_r=1&_t=ZN-94O6pbmK9tW" target="_blank" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;" onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'" onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'"><i class="ph ph-tiktok-logo"></i></a>
-          <a href="#" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;" onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'" onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'"><i class="ph ph-facebook-logo"></i></a>
+          <a href="https://www.instagram.com/mijah_hair?igsh=MXg0dmRkenRmYWFlZA==" target="_blank" rel="noopener noreferrer" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;" onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'" onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'"><i class="ph ph-instagram-logo"></i></a>
+          <a href="https://www.tiktok.com/@mijahhair?_r=1&_t=ZN-94O6pbmK9tW" target="_blank" rel="noopener noreferrer" style="width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.48);transition:all 0.25s;" onmouseover="this.style.borderColor='rgba(212,168,83,0.5)';this.style.color='#e8c98a'" onmouseout="this.style.borderColor='rgba(255,255,255,0.14)';this.style.color='rgba(255,255,255,0.48)'"><i class="ph ph-tiktok-logo"></i></a>
+
         </div>
       </div>
       <div>
@@ -520,7 +484,7 @@
 </script>
 
 <div id="mob-menu">
-  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;">
+  <button onclick="toggleMobMenu()" style="position:absolute;top:18px;right:20px;background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;line-height:1;" aria-label="Fermer le menu">
     <i class="ph-bold ph-x" style="font-size:1.5rem;"></i>
   </button>
   <div style="display:flex;flex-direction:column;align-items:center;gap:30px;padding:20px 40px;width:100%;max-width:340px;">
@@ -550,7 +514,7 @@
       <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:500;color:#2b3d24;" data-fr="Mon Panier" data-en="My Cart">Mon Panier</h3>
       <p id="cart-item-count" style="font-size:0.75rem;color:#999;margin-top:2px;"></p>
     </div>
-    <button onclick="closeCart()" style="background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;">
+    <button aria-label="Fermer le panier" onclick="closeCart()" style="background:none;border:none;cursor:pointer;color:#2b3d24;padding:8px;">
       <i class="ph-bold ph-x" style="font-size:1.3rem;"></i>
     </button>
   </div>
