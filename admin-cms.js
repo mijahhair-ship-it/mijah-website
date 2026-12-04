@@ -12,6 +12,8 @@
   let currentUser;
   let pageHtml;
   let draft = {};
+  let pageLoadId = 0;
+  let pageReady = false;
 
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
 
@@ -22,11 +24,14 @@
   }
 
   function showAdmin(user) {
+    if (currentUser?.id === user.id && !adminView.classList.contains('hidden')) return;
     currentUser = user;
     document.getElementById('signed-in-email').textContent = user.email || '';
     loginView.classList.add('hidden');
     adminView.classList.remove('hidden');
-    loadPages();
+    loadPages().catch(error => {
+      pageList.innerHTML = `<p class="muted">${esc(error.message || 'Impossible de charger les pages.')}</p>`;
+    });
   }
 
   async function verifyAdmin(session) {
@@ -60,17 +65,22 @@
   }
 
   async function loadPages() {
+    pageList.innerHTML = '<p class="muted">Chargement des pages…</p>';
     const response = await fetch('/cms-pages.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Liste des pages indisponible.');
     const pages = await response.json();
+    if (!Array.isArray(pages)) throw new Error('La liste des pages est invalide.');
+    if (!pages.length) {
+      pageList.innerHTML = '<p class="muted">Aucune page à modifier.</p>';
+      return;
+    }
     pageList.innerHTML = pages.map((page, index) => `<button class="page-choice${index === 0 ? ' active' : ''}" data-page="${esc(page.path)}">${esc(page.label)}</button>`).join('');
-    pageList.addEventListener('click', event => {
+    pageList.onclick = event => {
       const button = event.target.closest('[data-page]');
       if (!button) return;
-      pageList.querySelectorAll('.page-choice').forEach(item => item.classList.toggle('active', item === button));
       selectPage(pages.find(page => page.path === button.dataset.page));
-    });
-    if (pages.length) selectPage(pages[0]);
+    };
+    await selectPage(pages[0]);
   }
 
   function getTextElements(root) {
@@ -86,25 +96,48 @@
 
   async function selectPage(page) {
     if (!page) return;
+    const requestId = ++pageLoadId;
     currentPage = page;
+    pageReady = false;
+    pageHtml = null;
+    draft = {};
+    updateEditorButtons(true);
+    pageList.querySelectorAll('.page-choice').forEach(button => {
+      button.classList.toggle('active', button.dataset.page === page.path);
+    });
     document.getElementById('page-title').textContent = page.label;
     document.getElementById('page-path').textContent = page.path;
     document.getElementById('open-page').href = page.path;
     preview.src = page.path;
     fields.innerHTML = '<p class="muted">Chargement du contenu…</p>';
     try {
-      const htmlResponse = await fetch(page.file, { cache: 'no-store' });
+      const [htmlResponse, draftResult, publishedResult] = await Promise.all([
+        fetch(page.file, { cache: 'no-store' }),
+        supabaseClient.from('site_content_drafts').select('content').eq('page_slug', page.path).maybeSingle(),
+        supabaseClient.from('site_content_published').select('content').eq('page_slug', page.path).maybeSingle(),
+      ]);
       if (!htmlResponse.ok) throw new Error('Impossible de charger cette page.');
-      pageHtml = new DOMParser().parseFromString(await htmlResponse.text(), 'text/html');
-      const { data, error } = await supabaseClient.from('site_content_drafts').select('content').eq('page_slug', page.path).maybeSingle();
-      if (error) throw error;
-      const { data: published, error: publishedError } = await supabaseClient.from('site_content_published').select('content').eq('page_slug', page.path).maybeSingle();
-      if (publishedError) throw publishedError;
-      draft = { ...(published?.content || {}), ...(data?.content || {}) };
+      const parsedPage = new DOMParser().parseFromString(await htmlResponse.text(), 'text/html');
+      if (draftResult.error) throw draftResult.error;
+      if (publishedResult.error) throw publishedResult.error;
+      if (requestId !== pageLoadId) return;
+      pageHtml = parsedPage;
+      draft = { ...(publishedResult.data?.content || {}), ...(draftResult.data?.content || {}) };
       renderFields();
+      pageReady = true;
+      sendPreview();
     } catch (error) {
+      if (requestId !== pageLoadId) return;
       fields.innerHTML = `<p class="notice error">${esc(error.message || 'Erreur au chargement.')}</p>`;
+    } finally {
+      if (requestId === pageLoadId) updateEditorButtons(false);
     }
+  }
+
+  function updateEditorButtons(loading) {
+    document.getElementById('reload-page').disabled = loading || !currentPage;
+    document.getElementById('save-draft').disabled = loading || !pageReady;
+    document.getElementById('publish').disabled = loading || !pageReady;
   }
 
   function renderFields() {
@@ -150,9 +183,6 @@
       sendPreview();
     }));
     fields.querySelectorAll('[data-image-file]').forEach(input => input.addEventListener('change', uploadImage));
-    document.getElementById('reload-page').onclick = () => selectPage(currentPage);
-    document.getElementById('save-draft').onclick = () => saveDraft();
-    document.getElementById('publish').onclick = () => publishPage();
     preview.onload = sendPreview;
     statusSave.textContent = '';
     sendPreview();
@@ -188,7 +218,7 @@
   }
 
   function sendPreview() {
-    if (!currentPage || !preview.contentWindow) return;
+    if (!pageReady || !currentPage || !preview.contentWindow) return;
     preview.contentWindow.postMessage({ type: 'mijah-cms-preview', content: currentContent() }, location.origin);
   }
 
@@ -221,6 +251,7 @@
   }
 
   async function saveDraft() {
+    if (!pageReady || !currentPage) return;
     statusSave.classList.remove('error');
     statusSave.textContent = 'Enregistrement…';
     const { error } = await supabaseClient.from('site_content_drafts').upsert({ page_slug: currentPage.path, content: currentContent(), updated_by: currentUser.id });
@@ -229,6 +260,7 @@
   }
 
   async function publishPage() {
+    if (!pageReady || !currentPage) return;
     statusSave.classList.remove('error');
     statusSave.textContent = 'Publication…';
     const content = currentContent();
@@ -244,6 +276,10 @@
   }
 
   document.getElementById('signout').addEventListener('click', () => supabaseClient.auth.signOut().then(() => location.reload()));
+  document.getElementById('reload-page').addEventListener('click', () => selectPage(currentPage));
+  document.getElementById('save-draft').addEventListener('click', saveDraft);
+  document.getElementById('publish').addEventListener('click', publishPage);
+  updateEditorButtons(false);
   waitForSupabase().then(async () => {
     bindLogin();
     const { data } = await supabaseClient.auth.getSession();
