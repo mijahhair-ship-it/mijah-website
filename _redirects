@@ -1,1 +1,2 @@
 # Les redirections sont gérées dans netlify.toml
+/admin /admin.html 200

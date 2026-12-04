@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#2b3d24" />
+  <title>Administration du site | MÎJAH</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <style>
+    :root{font-family:Inter,Arial,sans-serif;color:#1c2619;background:#f4f6f1;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{min-height:100vh}.topbar{height:66px;background:#fff;border-bottom:1px solid #e4e9e0;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.brand{display:flex;align-items:center;gap:12px;color:#2b3d24;font-weight:650}.brand img{width:42px;height:42px;object-fit:contain}.top-actions{display:flex;align-items:center;gap:12px}.muted{color:#7a8275;font-size:13px}.btn{border:0;border-radius:8px;padding:11px 16px;font-weight:600}.btn-primary{background:#2b3d24;color:#fff}.btn-light{background:#edf1e9;color:#33442e}.btn-publish{background:#c79b42;color:#1b2418}.layout{max-width:1480px;margin:0 auto;padding:24px;display:grid;grid-template-columns:230px minmax(340px,1fr) minmax(320px,.9fr);gap:20px}.panel{background:#fff;border:1px solid #e4e9e0;border-radius:14px;min-width:0}.sidebar{padding:18px}.sidebar h2{font-size:13px;color:#7a8275;text-transform:uppercase;letter-spacing:.09em;margin:4px 8px 14px}.page-list{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 180px);overflow:auto}.page-choice{border:0;background:transparent;text-align:left;padding:10px;border-radius:8px;color:#34412e;font-size:13px}.page-choice:hover,.page-choice.active{background:#edf3e9;color:#2b3d24;font-weight:650}.editor{padding:24px;max-height:calc(100vh - 112px);overflow:auto}.editor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.editor h1{font-size:22px;margin:0 0 6px}.field{border-top:1px solid #edf0ea;padding:16px 0}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:7px}.field input,.field textarea{width:100%;border:1px solid #dfe5da;border-radius:8px;padding:10px 11px;background:#fff;color:#21291e}.field textarea{min-height:68px;resize:vertical;line-height:1.45}.field .translation{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field .lang{font-size:10px;color:#899185;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}.image-edit{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:start}.image-edit img{width:72px;height:72px;border-radius:8px;background:#f2f4ef;object-fit:cover}.image-edit input[type=file]{font-size:12px;padding:8px}.save-row{position:sticky;bottom:-24px;background:#fff;padding:16px 0 2px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #edf0ea}.status{font-size:12px;color:#64705d;align-self:center}.preview{padding:12px;display:flex;flex-direction:column;min-height:500px}.preview-head{display:flex;align-items:center;justify-content:space-between;padding:2px 6px 12px}.preview-head strong{font-size:13px}.preview iframe{border:1px solid #e5e9e1;border-radius:9px;width:100%;flex:1;min-height:650px;background:#fff}.login-wrap{max-width:430px;margin:11vh auto;padding:24px}.login-card{background:white;border:1px solid #e4e9e0;border-radius:16px;padding:30px;box-shadow:0 16px 60px #25341d12}.login-card img{width:66px}.login-card h1{font-size:24px;color:#2b3d24}.login-card p{color:#697264;line-height:1.55}.login-card input{width:100%;border:1px solid #dfe5da;border-radius:8px;padding:12px;margin:8px 0 14px}.notice{font-size:13px;color:#49633e;min-height:20px}.error{color:#b42318}.hidden{display:none!important}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}@media(max-width:1100px){.layout{grid-template-columns:210px minmax(330px,1fr)}.preview{grid-column:2}.preview iframe{min-height:520px}}@media(max-width:720px){.topbar{padding:0 14px}.top-actions .muted{display:none}.layout{display:flex;flex-direction:column;padding:12px}.sidebar{padding:12px}.sidebar h2{margin-bottom:8px}.page-list{max-height:150px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:minmax(150px,1fr);overflow:auto}.editor{max-height:none;padding:17px}.preview{min-height:560px}.preview iframe{min-height:520px}.field .translation{grid-template-columns:1fr}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="/cms-config.js" defer></script>
+  <script src="/admin-cms.js" defer></script>
+</head>
+<body>
+  <section id="login-view" class="login-wrap">
+    <div class="login-card">
+      <img src="/photosAndvideos/mijah-logo.png" alt="MÎJAH" />
+      <h1>Administration MÎJAH</h1>
+      <p>Connecte-toi pour modifier les textes, les images et les titres des pages du site.</p>
+      <form id="login-form">
+        <label for="admin-email">Adresse e-mail autorisée</label>
+        <input id="admin-email" type="email" autocomplete="email" required />
+        <button class="btn btn-primary" type="submit" style="width:100%">Recevoir mon lien de connexion</button>
+      </form>
+      <p id="login-status" class="notice" role="status"></p>
+    </div>
+  </section>
+
+  <div id="admin-view" class="shell hidden">
+    <header class="topbar">
+      <div class="brand"><img src="/photosAndvideos/mijah-logo.png" alt="" /> Administration du site</div>
+      <div class="top-actions"><span id="signed-in-email" class="muted"></span><button id="signout" class="btn btn-light">Déconnexion</button></div>
+    </header>
+    <main class="layout">
+      <aside class="panel sidebar"><h2>Pages du site</h2><nav id="page-list" class="page-list" aria-label="Pages à modifier"></nav></aside>
+      <section class="panel editor" aria-live="polite">
+        <div class="editor-head"><div><h1 id="page-title">Choisis une page</h1><p id="page-path" class="muted"></p></div><div class="toolbar"><button id="reload-page" class="btn btn-light">Recharger</button></div></div>
+        <div id="fields"></div>
+        <div class="save-row"><span id="save-status" class="status" role="status"></span><div class="toolbar"><button id="save-draft" class="btn btn-light">Enregistrer le brouillon</button><button id="publish" class="btn btn-publish">Publier sur le site</button></div></div>
+      </section>
+      <aside class="panel preview"><div class="preview-head"><strong>Aperçu de la page</strong><a id="open-page" class="muted" target="_blank" rel="noopener">Ouvrir</a></div><iframe id="page-preview" title="Aperçu de la page"></iframe></aside>
+    </main>
+  </div>
+</body>
+</html>
