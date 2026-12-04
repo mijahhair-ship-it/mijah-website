@@ -145,10 +145,13 @@
     const metaDescription = pageHtml.querySelector('meta[name="description"]')?.content || '';
     const textNodes = getTextElements(main);
     const images = [...main.querySelectorAll('img')];
+    const backgrounds = [...main.querySelectorAll('[style]')]
+      .filter(element => /url\(/i.test(element.style.backgroundImage));
     const title = draft.title ?? pageHtml.title;
     const description = draft.description ?? metaDescription;
     const contentTexts = draft.texts || {};
     const contentImages = draft.images || {};
+    const contentBackgrounds = draft.backgrounds || {};
 
     let markup = `<div class="field"><label for="cms-title">Titre de la page et aperçu Google</label><input id="cms-title" maxlength="180" value="${esc(title)}" /></div>`;
     markup += `<div class="field"><label for="cms-description">Description Google</label><textarea id="cms-description" maxlength="320">${esc(description)}</textarea></div>`;
@@ -165,6 +168,16 @@
       const value = contentImages[index] || { src: image.getAttribute('src') || '', alt: image.alt || '' };
       markup += `<div class="field"><div class="image-edit"><img data-image-preview="${index}" src="${esc(value.src)}" alt="" /><div><label>Image ${index + 1}</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-image-file="${index}" /><label for="image-url-${index}" style="margin-top:8px">Adresse de l’image</label><input id="image-url-${index}" data-image-src="${index}" value="${esc(value.src)}" /><label for="image-alt-${index}" style="margin-top:8px">Texte alternatif</label><input id="image-alt-${index}" data-image-alt="${index}" value="${esc(value.alt)}" /></div></div></div>`;
     });
+    if (backgrounds.length) {
+      markup += '<div class="field"><label>Photos d’arrière-plan</label><p class="muted">Visuels intégrés aux bannières et sections.</p></div>';
+      backgrounds.forEach((element, index) => {
+        const originalSrc = element.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/i)?.[1] || '';
+        const value = contentBackgrounds[index] || { src: originalSrc };
+        const sectionName = element.closest('section')?.querySelector('h1,h2,h3')?.textContent?.trim();
+        const label = sectionName || element.id || `Arrière-plan ${index + 1}`;
+        markup += `<div class="field"><div class="image-edit"><img data-background-preview="${index}" src="${esc(value.src)}" alt="" /><div><label>${esc(label)}</label><input type="file" accept="image/jpeg,image/png,image/webp,image/avif" data-background-file="${index}" /><label for="background-url-${index}" style="margin-top:8px">Adresse de la photo</label><input id="background-url-${index}" data-background-src="${index}" value="${esc(value.src)}" /></div></div></div>`;
+      });
+    }
     markup += '<div class="field"><label>Aperçu</label><p class="muted">L’aperçu inclut tes brouillons et n’est visible que dans cette session admin.</p></div>';
     fields.innerHTML = markup;
     fields.querySelector('#cms-title').addEventListener('input', event => { draft.title = event.target.value; sendPreview(); });
@@ -182,15 +195,22 @@
       updateImagePreview(index);
       sendPreview();
     }));
-    fields.querySelectorAll('[data-image-file]').forEach(input => input.addEventListener('change', uploadImage));
+    fields.querySelectorAll('[data-background-src]').forEach(input => input.addEventListener('input', event => {
+      const index = event.target.dataset.backgroundSrc;
+      const previous = draft.backgrounds?.[index] || { src: '' };
+      draft.backgrounds = { ...(draft.backgrounds || {}), [index]: { ...previous, src: event.target.value } };
+      updateImagePreview(index, true);
+      sendPreview();
+    }));
+    fields.querySelectorAll('[data-image-file],[data-background-file]').forEach(input => input.addEventListener('change', uploadImage));
     preview.onload = sendPreview;
     statusSave.textContent = '';
     sendPreview();
   }
 
-  function updateImagePreview(index) {
-    const image = draft.images?.[index];
-    const previewImage = fields.querySelector(`[data-image-preview="${index}"]`);
+  function updateImagePreview(index, isBackground = false) {
+    const image = isBackground ? draft.backgrounds?.[index] : draft.images?.[index];
+    const previewImage = fields.querySelector(`[data-${isBackground ? 'background' : 'image'}-preview="${index}"]`);
     if (previewImage && image?.src) previewImage.src = image.src;
   }
 
@@ -213,6 +233,12 @@
       const index = input.dataset.imageAlt;
       clean.images[index] ||= {};
       clean.images[index].alt = input.value;
+    });
+    clean.backgrounds ||= {};
+    fields.querySelectorAll('[data-background-src]').forEach(input => {
+      const index = input.dataset.backgroundSrc;
+      clean.backgrounds[index] ||= {};
+      clean.backgrounds[index].src = input.value;
     });
     return clean;
   }
@@ -243,8 +269,9 @@
       return;
     }
     const { data } = supabaseClient.storage.from(config.storageBucket).getPublicUrl(objectPath);
-    const index = input.dataset.imageFile;
-    const src = fields.querySelector(`[data-image-src="${index}"]`);
+    const isBackground = input.dataset.backgroundFile !== undefined;
+    const index = isBackground ? input.dataset.backgroundFile : input.dataset.imageFile;
+    const src = fields.querySelector(`[data-${isBackground ? 'background' : 'image'}-src="${index}"]`);
     src.value = data.publicUrl;
     src.dispatchEvent(new Event('input', { bubbles: true }));
     statusSave.textContent = 'Photo ajoutée au brouillon. Enregistre ou publie la page.';

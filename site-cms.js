@@ -46,6 +46,15 @@
       if (typeof value.src === 'string' && /^https:\/\//.test(value.src)) image.src = value.src;
       if (typeof value.alt === 'string') image.alt = value.alt;
     }
+
+    const backgrounds = [...main.querySelectorAll('[style]')]
+      .filter(element => /url\(/i.test(element.style.backgroundImage));
+    for (const [index, value] of Object.entries(content.backgrounds || {})) {
+      const element = backgrounds[Number(index)];
+      if (!element || !value || typeof value !== 'object' || typeof value.src !== 'string' || !/^https:\/\//.test(value.src)) continue;
+      const safeUrl = value.src.replace(/["\\]/g, '\\$&');
+      element.style.backgroundImage = `url("${safeUrl}")`;
+    }
   }
 
   async function loadPublished() {
