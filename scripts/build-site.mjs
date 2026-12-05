@@ -18,6 +18,7 @@ const rootFiles = await readdir(root, { withFileTypes: true });
 const allowedExtensions = new Set(['.html']);
 const allowedFiles = new Set([
   '_redirects',
+  '_headers',
   'BingSiteAuth.xml',
   'cart.js',
   'cms-config.js',
