@@ -124,8 +124,7 @@
   }
   </script>
 
-  <!-- Preload the actual hero video so mobile and desktop use the same experience. -->
-  <link rel="preload" as="video" href="/photosAndvideos/mijah-hero-video.mp4" type="video/mp4" fetchpriority="high" />
+  <!-- Prioritize the lightweight poster while the hero video loads when needed. -->
 
   <!-- Tailwind CSS CDN -->
   <link rel="stylesheet" href="/output.css?v=checkout-20260928" />
@@ -658,7 +657,7 @@
   </style>
 
   <!-- Background + overlay -->
-  <video class="hero-bg" id="hero-bg" autoplay muted loop playsinline preload="auto" poster="photosAndvideos/mijah-hero-poster.webp"
+  <video class="hero-bg" id="hero-bg" autoplay muted loop playsinline preload="metadata" poster="photosAndvideos/mijah-hero-poster.webp"
          aria-hidden="true" tabindex="-1" disablepictureinpicture>
     <source src="photosAndvideos/mijah-hero-video.mp4" type="video/mp4">
   </video>
@@ -812,7 +811,7 @@
       </a>
       <a class="discover-card" href="product-mango">
         <div class="discover-image"><img src="photosAndvideos/mijah-mango-ingredients.webp" width="800" height="1200" loading="lazy" decoding="async" alt="Beurre capillaire Mango MÎJAH : beurre de mangue et huiles de batana, d’olive, de ricin et de coco." /></div>
-        <div class="discover-caption"><span class="discover-number" aria-hidden="true">03</span><div><span class="discover-category" data-fr="Sublimer" data-en="Enhance">Sublimer</span><h3>Mango Hair Butter</h3></div><span class="discover-arrow" aria-hidden="true">↗</span></div>
+        <div class="discover-caption"><span class="discover-number" aria-hidden="true">03</span><div><span class="discover-category" data-fr="Sublimer" data-en="Enhance">Sublimer</span><h3>Beurre Capillaire à la Mangue</h3></div><span class="discover-arrow" aria-hidden="true">↗</span></div>
       </a>
     </div>
   </div>
@@ -1233,10 +1232,10 @@
         <p style="font-size:0.68rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;
                   color:rgba(255,255,255,0.36);margin-bottom:16px;" data-fr="Produits" data-en="Products">Produits</p>
         <ul style="list-style:none;">
-          <li><a class="foot-link" href="product-elixir">Elixir Anti-Chute</a></li>
-          <li><a class="foot-link" href="product-rosemary">Rosemary Hair Growth Oil</a></li>
-          <li><a class="foot-link" href="product-mango">Mango Hair Butter</a></li>
-          <li><a class="foot-link" href="collection.html#bundle">The Complete Set</a></li>
+          <li><a class="foot-link" href="product-elixir">Élixir Anti-Chute</a></li>
+          <li><a class="foot-link" href="product-rosemary">Huile de Croissance au Romarin</a></li>
+          <li><a class="foot-link" href="product-mango">Beurre Capillaire à la Mangue</a></li>
+          <li><a class="foot-link" href="collection.html#bundle">Le Trio Complet</a></li>
         </ul>
       </div>
 
